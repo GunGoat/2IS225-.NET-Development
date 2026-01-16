@@ -1,0 +1,28 @@
+﻿@model CrimeManagerViewModel
+@{
+}
+
+<h2>Detaljer för ärendet</h2>
+<p class="info">Du är inloggad som avdelningschef</p>
+<h3>Ärende: @Model.ErrandId</h3>
+
+@await Component.InvokeAsync("ErrandDetails", Model.ErrandId)
+
+<section id="bottomColumn">
+	<h3>Redigera ärende</h3>
+	<p>
+		Ange handläggare:
+		<select name="investigator">
+			<option selected="selected">Välj</option>
+			@foreach(var employee in Model.Employees)
+			{
+				<option value="@employee.EmployeeId">@employee.EmployeeName</option>
+            }
+		</select>
+	</p>
+	<p>
+		<input type="checkbox" name="noAction" value="true"> Ingen åtgärd:
+		<input type="text" name="reason" placeholder="Ange motivering">
+	</p>
+	<p><input class="button" type="submit" value="Spara"></p>
+</section>

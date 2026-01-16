@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>Småstads kommun</title>
+    <link rel="stylesheet" href="~/css/style.css">
+</head>
+<body>
+    <div id="wrapper">
+        <header id="logo">
+            <h1>Småstad</h1>
+            <p>Kommunen där vi bryr oss om varandra</p>
+        </header><!-- End header -->
+
+        <partial name="_Navbar" />
+
+        <div id="content">
+            @RenderBody()
+            <footer>
+                &copy; Småstads Kommun All rights reserved.
+            </footer>
+        </div>
+
+        <script src="~/js/site.js" asp-append-version="true"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.21.0/jquery.validate.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+        @await RenderSectionAsync("Scripts", required: false)
+    </div><!-- End wrapper -->
+</body>
+</html>

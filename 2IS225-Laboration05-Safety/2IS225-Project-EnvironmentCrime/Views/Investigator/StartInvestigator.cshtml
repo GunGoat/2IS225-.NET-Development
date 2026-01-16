@@ -1,0 +1,37 @@
+﻿@model StartInvestigatorViewModel
+@{
+}
+
+<h2>Ärenden</h2>
+<p class="info">Du är inloggad som handläggare</p>
+@if (TempData[TempDataKeys.ErrorMessage] != null)
+{
+	<p>@TempData[TempDataKeys.ErrorMessage]</p>
+}
+
+<form asp-controller="Investigator" asp-action="StartInvestigator" method="get">
+	<table id="managerForm">
+		<tr>
+			<td class="label">Välj status:</td>
+			<td>&nbsp;</td>
+			<td class="label">Ärendenummer:</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>
+				<select name="statusId" asp-for="SelectedStatusId" asp-items="Model.StatusesSelectList">
+					<option value="">Välj alla</option>
+				</select>
+			</td>
+			<td><input class="button" type="submit" value="Hämta lista"></td>
+
+			<td><input name="refNumber" value="@Model.RefNumber" /></td>
+			<td><input class="button" type="submit" value="Sök"></td>
+		</tr>
+	</table>
+</form>
+
+<!--Nedan ser man en lista på ärenden-->
+@await Component.InvokeAsync(
+	name: "ErrandList", 
+	arguments: new { errands = Model.Errands, linkAction = "CrimeInvestigator", linkController="Investigator" })

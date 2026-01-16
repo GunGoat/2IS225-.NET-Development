@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "2IS225-Project-EnvironmentCrime", "2IS225-Project-EnvironmentCrime\2IS225-Project-EnvironmentCrime.csproj", "{AE1ABD86-8ED0-4974-B146-257B3B2AD1D8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AE1ABD86-8ED0-4974-B146-257B3B2AD1D8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AE1ABD86-8ED0-4974-B146-257B3B2AD1D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AE1ABD86-8ED0-4974-B146-257B3B2AD1D8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AE1ABD86-8ED0-4974-B146-257B3B2AD1D8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DB4FCD6B-7B8F-432F-B2BC-982D0056358F}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,99 @@
+﻿@model Errand
+@functions {
+	public string StripGuidPrefix(string fileName)
+	{
+		if (string.IsNullOrWhiteSpace(fileName))
+		{
+			return fileName;
+		}
+
+		// Match pattern like GUID_ (such as 123e4567-e89b-12d3-a456-426614174000_)
+		var regex = new System.Text.RegularExpressions.Regex(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}_");
+
+		return regex.Replace(fileName, "");
+	}
+}
+
+<h3>Ärende: @Model.RefNumber</h3>
+
+<section id="leftColumn">
+	<h3>Anmälan</h3>
+	<p>
+		<span class="label">Typ av brott: </span><br>
+        @Model.TypeOfCrime
+	</p>
+	<p>
+		<span class="label">Brottsplats: </span><br>
+		@Model.Place
+	</p>
+	<p>
+		<span class="label">Brottsdatum: </span><br>
+		@Model.DateOfObservation.ToString("yyyy-MM-dd")
+	</p>
+	<p>
+		<span class="label">Anmälare: </span><br>
+		@Model.InformerName
+	</p>
+	<p>
+		<span class="label">Telefon: </span><br>
+		@Model.InformerPhone
+	</p>
+	<p>
+		<span class="label">Observationer:</span><br>
+		@Model.Observation
+	</p>
+</section>
+
+<section id="rightColumn">
+	<h3>Utredning</h3>
+	<p>
+		<span class="label">Status:</span><br>
+		@Model.StatusId
+	</p>
+	<p>
+		<span class="label">Ansvarig avdelning: </span><br>
+		@Model.DepartmentId
+	</p>
+	<p>
+		<span class="label">Handläggare: </span><br>
+		@Model.EmployeeId
+	</p>
+	<p>
+		<span class="label">Ytterligare information: </span><br>
+		@Html.Raw(System.Net.WebUtility.HtmlEncode(Model.InvestigatorInfo)?.Replace("\n", "<br />"))
+	</p>
+	<p>
+		<span class="label">Händelser: </span><br>
+		@Html.Raw(System.Net.WebUtility.HtmlEncode(Model.InvestigatorAction)?.Replace("\n", "<br />"))
+	</p>
+	<p>
+		<span class="label">Provtagning: </span><br>
+		@if (Model.Samples is not null && Model.Samples.Any())
+		{
+			foreach(var sample in Model.Samples)
+			{
+				<a href="~/ErrandSamples/@sample.SampleName" target="_blank">@StripGuidPrefix(sample.SampleName)</a>
+				<br/>
+			}
+		}
+		else
+		{
+			<span>Inga provtagningar tillgängliga.</span>
+		}
+	</p>
+	<p>
+		<span class="label">Bilder: </span><br>
+		@if(Model.Pictures is not null && Model.Pictures.Any())
+		{
+			foreach (var picture in Model.Pictures)
+			{
+				<a href="~/ErrandImages/@picture.PictureName" target="_blank">@StripGuidPrefix(picture.PictureName)</a>
+				<br />
+			}
+		}
+		else
+		{
+			<span>Inga bilder tillgängliga.</span>
+		}
+	</p>
+</section>

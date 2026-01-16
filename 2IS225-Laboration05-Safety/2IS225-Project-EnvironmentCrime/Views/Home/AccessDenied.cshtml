@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Åtkomst nekad";
+    Layout = "_CitizenLayout";
+    var returnUrl = ViewData["ReturnUrl"] as string ?? Url.Action("Index", "Home");
+}
+
+<section id="mainColumn">
+    <h2>Åtkomst nekad</h2>
+    <p class="info">Du har inte behörighet att visa den här sidan.</p>
+
+    <p>
+        Om du tror att detta är ett misstag, vänligen kontakta Småstads IT-avdelning eller din chef.
+    </p>
+
+    <p>
+        <a class="button" href="@returnUrl">Tillbaka till startsidan</a>
+    </p>
+</section>

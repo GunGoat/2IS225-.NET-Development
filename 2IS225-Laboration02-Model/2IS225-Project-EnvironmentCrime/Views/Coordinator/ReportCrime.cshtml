@@ -1,0 +1,46 @@
+﻿@model Errand
+@{
+}
+
+<h2>Rapportera brott</h2>
+<p class="info">Du är inloggad som samordnare</p>
+
+<p>Fyll i formuläret nedan, alla rutor markerade med stjärna (*) måste fyllas i</p>
+<form method="post" asp-controller="Coordinator" asp-action="Validate">
+	<p>
+		<input type="hidden" name="isSubmitted" value="true">
+	</p>
+	<p>
+		<label asp-for="Place">Var har brottet skett någonstans?</label><br>
+		<input asp-for="Place"> *
+        <span asp-validation-for="Place"></span>
+	</p>
+	<p>
+		<label asp-for="TypeOfCrime">Vilken typ av brott?</label><br>
+		<input asp-for="TypeOfCrime"> *
+        <span asp-validation-for="TypeOfCrime"></span>
+	</p>
+	<p>
+		<label asp-for="DateOfObservation">När skedde brottet?</label><br>
+		<input asp-for="DateOfObservation"> *
+        <span asp-validation-for="DateOfObservation"></span>
+	</p>
+	<p>
+		<label asp-for="InformerName">Ditt namn (för- och efternamn):</label><br>
+		<input asp-for="InformerName"> *
+        <span asp-validation-for="InformerName"></span>
+	</p>
+	<p>
+		<label asp-for="InformerPhone">Din telefon:</label><br>
+		<input asp-for="InformerPhone"> *
+        <span asp-validation-for="InformerPhone"></span>
+	</p>
+	<p>
+		<label asp-for="Observation">Beskriv din observation<br> (ex. namn på misstänkt person):</label><br>
+		<textarea asp-for="Observation" rows="5" cols="16"></textarea>
+        <span asp-validation-for="Observation"></span>
+	</p>
+	<p>
+		<input class="button" type="submit" value="Skicka in">
+	</p>
+</form>

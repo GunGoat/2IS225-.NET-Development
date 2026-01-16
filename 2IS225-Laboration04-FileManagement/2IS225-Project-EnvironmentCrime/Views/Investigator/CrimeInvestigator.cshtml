@@ -1,0 +1,44 @@
+﻿@model CrimeInvestigatorViewModel
+@{
+}
+
+<h2>Detaljer för ärendet</h2>
+<p class="info">Du är inloggad som handläggare</p>
+@await Component.InvokeAsync("ErrandDetails", Model.ErrandId)
+
+<section id="bottomColumn">
+	<h3>Redigera ärende</h3>
+	<form method="post" asp-controller="Investigator" asp-action="UpdateErrand" enctype="multipart/form-data" multiple>
+		<input type="hidden" name="errandId" value="@Model.ErrandId" />
+
+		@if (TempData[TempDataKeys.ErrorMessage] != null)
+		{
+			<p>@TempData[TempDataKeys.ErrorMessage]</p>
+		}
+
+		<p class="label">Ytterligare information:</p>
+		<textarea name="information" rows="5" cols="60"></textarea>
+
+		<p class="label">Händelser:</p>
+		<textarea name="events" rows="5" cols="60"></textarea>
+
+		<p class="label">Prover:</p>
+		<input type="file" name="loadSample">
+
+		<p class="label">Ladda upp bilder:</p>
+		<input type="file" name="loadImage">
+
+		<p class="label">Ändring av status:</p>
+		<select name="statusId">
+			<option value="" selected="selected">Välj</option>
+			@foreach(var status in Model.ErrandStatuses)
+			{
+				<option value="@status.StatusId">@status.StatusName</option>
+			}
+		</select>
+
+		<p>
+			<input class="button" type="submit" value="Spara ändringarna">
+		</p>
+	</form>
+</section>

@@ -1,0 +1,29 @@
+﻿@model LoginViewModel
+@{
+	ViewData["Title"] = "Logga in";
+	Layout = "_CitizenLayout";
+}
+
+<section id="mainColumn">
+	<h2>Inloggning för Småstads personal</h2>
+	<p class="info">En säker tjänst från Småstads IT-avdelning</p>
+
+	<form method="post" asp-controller="Home" asp-action="Login">
+		<div asp-validation-summary="All"></div>
+		<p>
+			<input type="hidden" name="isSubmitted" value="true">
+			<input type="hidden" asp-for="ReturnUrl" value="@Model.ReturnUrl"/>
+		</p>
+		<p>
+			<span asp-validation-for="UserName" class="label">Användarnamn:</span><br>
+			<input asp-for="UserName" type="text">
+		</p>
+		<p>
+			<span asp-validation-for="Password" class="label">Lösenord:</span><br>
+			<input asp-for="Password" type="password">
+		</p>
+		<p>
+			<button class="button" type="submit">Logga in</button>
+		</p>
+	</form>
+</section><!-- End mainColumn (left side) -->

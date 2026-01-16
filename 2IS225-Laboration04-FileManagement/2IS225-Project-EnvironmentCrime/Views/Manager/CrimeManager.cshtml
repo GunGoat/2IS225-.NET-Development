@@ -1,0 +1,35 @@
+﻿@model CrimeManagerViewModel
+@{
+}
+
+<h2>Detaljer för ärendet</h2>
+<p class="info">Du är inloggad som avdelningschef</p>
+@await Component.InvokeAsync("ErrandDetails", Model.ErrandId)
+
+<section id="bottomColumn">
+	<h3>Redigera ärende</h3>
+	<form method="post" asp-controller="Manager" asp-action="UpdateErrand">
+		<input type="hidden" name="errandId" value="@Model.ErrandId" />
+
+		@if (TempData[TempDataKeys.ErrorMessage] != null)
+		{
+			<p>@TempData[TempDataKeys.ErrorMessage]</p>
+		}
+
+		<p>
+			Ange handläggare:
+			<select name="investigatorId">
+				<option value="" selected="selected">Välj</option>
+				@foreach(var employee in Model.Employees)
+				{
+					<option value="@employee.EmployeeId">@employee.EmployeeName</option>
+				}
+			</select>
+		</p>
+		<p>
+			<input type="checkbox" name="noAction" value="true"> Ingen åtgärd:
+			<input type="text" name="reason" placeholder="Ange motivering">
+		</p>
+		<p><input class="button" type="submit" value="Spara"></p>
+	</form>
+</section>

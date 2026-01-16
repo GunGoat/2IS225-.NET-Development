@@ -1,0 +1,31 @@
+﻿@model CrimeCoordinatorViewModel
+@{
+}
+
+<h2>Detaljer för ärendet</h2>
+<p class="info">Du är inloggad som samordnare</p>
+@await Component.InvokeAsync("ErrandDetails", Model.ErrandId)
+
+<section id="bottomColumn">
+	<h3>Redigera ärende</h3>
+	<form method="post" asp-controller="Coordinator" asp-action="UpdateErrand">
+        <input type="hidden" name="errandId" value="@Model.ErrandId" />
+
+		@if (TempData[TempDataKeys.ErrorMessage] != null)
+		{
+			<p>@TempData[TempDataKeys.ErrorMessage]</p>
+		}
+
+		<p>
+			Ange enhet:
+			<select name="departmentId">
+				<option value="" selected="selected">Välj</option>
+				@foreach(var department in Model.Departments)
+				{
+					<option value="@department.DepartmentId">@department.DepartmentName</option>
+				}
+			</select>
+		</p>
+		<p><input class="button" type="submit" value="Spara"></p>
+    </form>
+</section>

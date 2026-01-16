@@ -1,0 +1,37 @@
+﻿@model IEnumerable<Errand>
+@{
+	var statuses = ViewData["ErrandStatusDictionary"] as Dictionary<string, string>;
+	var departments = ViewData["DepartmentDictionary"] as Dictionary<string, string>;
+	var employees = ViewData["EmployeeDictionary"] as Dictionary<string, string>;
+	var linkAction = ViewData["LinkAction"] as string;
+	var linkController = ViewData["LinkController"] as string;
+}
+
+@if (!Model.Any())
+{
+	<p>Inga ärenden matchar de aktuella filtren eller sökningen.</p>
+}
+else
+{
+	<table>
+		<tr>
+			<th>Ärende anmält</th>
+			<th>Ärendenummer</th>
+			<th>Miljöbrott</th>
+			<th>Status</th>
+			<th>Avdelning</th>
+			<th>Handläggare</th>
+		</tr>
+		@foreach (var errand in Model)
+		{
+			<tr>
+				<td>@errand.DateOfObservation.ToString("yyyy-MM-dd")</td>
+				<td><a asp-controller="@linkController" asp-action="@linkAction" asp-route-id="@errand.ErrandId">@errand.RefNumber</a></td>
+				<td>@errand.TypeOfCrime</td>
+				<td>@(statuses != null && errand.StatusId != null && statuses.TryGetValue(errand.StatusId, out var statusName) ? statusName : "")</td>
+				<td>@(departments != null && errand.DepartmentId != null && departments.TryGetValue(errand.DepartmentId, out var deptName) ? deptName : "")</td>
+				<td>@(employees != null && errand.EmployeeId != null && employees.TryGetValue(errand.EmployeeId, out var empName) ? empName : "")</td>
+			</tr>
+		}
+	</table>
+}
